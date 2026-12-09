@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Plant Monitoring System — Skander Mokeddem</title>
+<meta name="description" content="Projet IoT : arrosage automatique avec ESP32, capteurs de sol et DHT11, pompe sur relais, MQTT et dashboard cloud.">
+<meta name="theme-color" content="#070b14">
+<link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../global.css">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="halo" id="halo"></div>
+<nav class="nav" id="nav" aria-label="Navigation">
+  <a href="../index.html" class="brand"><span class="dot"></span>Skander Mokeddem</a>
+  <ul id="menu">
+    <li><a href="../index.html#projects">Projets</a></li>
+    <li><a href="../index.html#skills">Compétences</a></li>
+    <li><a href="../index.html#contact">Contact</a></li>
+  </ul>
+  <a href="../index.html#seek" class="cta-mini">Alternance 2027 →</a>
+  <button class="burger" id="burger" aria-label="Ouvrir le menu"><span></span><span></span></button>
+</nav>
+<main>
+
+<header class="p-hero"><div class="wrap">
+  <a class="back fade-in" href="../index.html#projects">← Retour aux projets</a><br>
+  <span class="eyebrow fade-in d1">IoT · Embarqué · ITS Surabaya · 2026</span>
+  <h1 class="fade-in d2">Smart Plant<br>Monitoring System</h1>
+  <p class="lead fade-in d3">Un système IoT qui surveille une plante et l'arrose tout seul : l'ESP32 mesure le sol et l'air, envoie les données en MQTT vers un dashboard cloud et pilote une pompe.</p>
+</div></header>
+<div class="wrap p-grid">
+  <div>
+  <div class="metric-row reveal">
+    <div class="metric"><b>19</b><span>TESTS C++ SUR LA LOGIQUE DU FIRMWARE</span></div>
+    <div class="metric"><b>48</b><span>TESTS PYTHON, DONT 21 COMPARAISONS AVEC LE C++</span></div>
+    <div class="metric"><b>≈ 26 $</b><span>BUDGET MATÉRIEL ESTIMÉ</span></div>
+  </div>
+  <div class="p-block reveal"><h2>LE PROBLÈME</h2>
+    <p>Arroser à la main est irrégulier : trop d'eau fait pourrir les racines, pas assez fait faner la plante. Et quand on est absent, personne ne surveille.</p>
+    <p>Objectif fixé au départ : des mesures publiées toutes les 30 s, moins de 3 s entre le capteur et le dashboard, et un matériel à moins de 30 $.</p>
+  </div>
+  <div class="p-block reveal"><h2>ARCHITECTURE EN 4 COUCHES</h2>
+    <div class="specs">
+      <div><span>4 · APPLICATION</span>Dashboard Adafruit IO : jauges, historique, mode AUTO / MANUEL, alertes</div>
+      <div><span>3 · CLOUD</span>Broker MQTT, stockage des mesures, règles</div>
+      <div><span>2 · RÉSEAU</span>Wi-Fi 2,4 GHz, MQTT sur TCP</div>
+      <div><span>1 · TERRAIN</span>ESP32, capteur de sol capacitif, DHT11, relais et pompe</div>
+    </div>
+  </div>
+  <div class="p-block reveal"><h2>CE QUE FAIT LE FIRMWARE</h2>
+    <ul>
+      <li>Mesure toutes les 10 s, moyenne glissante sur 5 points et calibration sec / humide</li>
+      <li>Arrosage auto sous 30 % d'humidité, arrêt à 60 % ou après 10 s maximum (hystérésis)</li>
+      <li>Pause de 30 min entre deux arrosages et verrouillage au démarrage contre les arrosages parasites</li>
+      <li>Si le Wi-Fi tombe, l'arrosage continue en local ; tout est republié à la reconnexion</li>
+      <li>Alertes : température haute, air sec, capteur en panne, sol toujours sec après arrosage (réservoir vide ?)</li>
+      <li>Code modulaire : capteurs, irrigation, alertes et MQTT séparés</li>
+    </ul>
+  </div>
+  <div class="p-block reveal"><h2>CHOIX D'INGÉNIERIE</h2>
+    <p>Capteur capacitif plutôt que résistif, qui se corrode. Capteur de sol sur une broche ADC1, car l'ADC2 de l'ESP32 ne marche pas quand le Wi-Fi est actif. Pompe alimentée à part, via un relais opto-isolé et une diode de roue libre.</p>
+    <p>La logique de contrôle est écrite en C++ indépendant du matériel : on peut la tester sur PC et la rejouer dans le simulateur Python pour vérifier que les deux se comportent pareil.</p>
+  </div>
+  <div class="p-block reveal"><h2>SIMULATION INTERACTIVE</h2>
+    <p>La même logique que le firmware, en version navigateur : change l'humidité du sol, coupe le Wi-Fi, vide le réservoir et regarde la pompe et les alertes réagir.</p>
+  </div>
+  <iframe class="sim-frame reveal" src="spms-sim.html" title="Simulation du Smart Plant Monitoring System" loading="lazy"></iframe>
+  <div class="p-block reveal" style="margin-top:20px;border-style:dashed;border-color:rgba(255,181,71,.4)"><h2>OÙ EN EST LE PROJET</h2>
+    <p>Firmware, circuit Wokwi, simulateur et tests sont prêts. Reste le montage sur la vraie carte et les mesures réelles (latence, taux de livraison, fonctionnement 7 jours).</p>
+  </div>
+</div>
+  <aside><div class="sticky">
+  <div class="p-block"><h2>FICHE TECHNIQUE</h2>
+    <div class="specs">
+      <div><span>MICROCONTRÔLEUR</span>ESP32-WROOM-32</div>
+      <div><span>SOL</span>Capacitif v1.2 · GPIO34</div>
+      <div><span>AIR</span>DHT11 · GPIO4</div>
+      <div><span>ACTIONNEUR</span>Relais GPIO26 + pompe</div>
+      <div><span>PROTOCOLE</span>MQTT · Adafruit IO</div>
+      <div><span>SIMULATION</span>Wokwi · Python · Streamlit</div>
+      <div><span>CADRE</span>Cours IoT · ITS Surabaya</div>
+    </div>
+  </div>
+  <div class="p-block"><h2>TECHNOLOGIES</h2><div class="chips"><span class="chip">C++</span><span class="chip">Arduino</span><span class="chip">PubSubClient</span><span class="chip">Python</span><span class="chip">Mosquitto</span></div></div>
+</div></aside>
+</div>
+</main>
+<footer><div class="wrap"><span>© 2026 Skander Mokeddem</span><a href="../index.html#contact">ME CONTACTER →</a></div></footer>
+<script src="../script.js"></script>
+</body>
+</html>

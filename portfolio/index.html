@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skander Mokeddem — IA embarquée & systèmes embarqués</title>
+<meta name="claude:search" content="Portfolio personnel d'un élève-ingénieur en systèmes embarqués et IA embarquée. On y parcourt ses projets, dont un rover avec simulateur d'odométrie pilotable, ses compétences, son parcours et ses photos de randonnée. Site sombre animé avec courbes de niveau, style télémétrie aéronautique. Aussi : CV en ligne, page de candidature alternance.">
+<meta name="description" content="Skander Mokeddem, élève-ingénieur à l'IPSA. Systèmes embarqués, robotique et IA embarquée. Recherche une alternance de 2 ans à partir de septembre 2027.">
+<meta name="author" content="Skander Mokeddem">
+<meta name="theme-color" content="#070b14">
+<meta property="og:title" content="Skander Mokeddem — IA embarquée & systèmes embarqués">
+<meta property="og:description" content="Élève-ingénieur IPSA · Recherche alternance 2027-2029 en IA embarquée, systèmes embarqués ou robotique.">
+<meta property="og:image" content="assets/img/rover-top.webp">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="global.css">
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+<div class="halo" id="halo"></div>
+
+<nav class="nav" id="nav" aria-label="Navigation principale">
+  <a href="#top" class="brand"><span class="dot"></span>Skander Mokeddem</a>
+  <ul id="menu">
+    <li><a href="#about">Profil</a></li>
+    <li><a href="#projects">Projets</a></li>
+    <li><a href="#skills">Compétences</a></li>
+    <li><a href="#path">Parcours</a></li>
+    <li><a href="#hike">Rando</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#seek" class="cta-mini">Alternance 2027 →</a>
+  <button class="burger" id="burger" aria-label="Ouvrir le menu"><span></span><span></span></button>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="topo" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <div class="status fade-in"><span class="dot"></span>Recherche alternance · sept. 2027 · 2 ans</div>
+      <h1>
+        <span class="line"><span>Skander</span></span>
+        <span class="line"><span class="outline">Mokeddem</span></span>
+      </h1>
+      <p class="role fade-in d1">Élève-ingénieur IPSA · <b id="typed"></b><span class="caret"></span></p>
+      <p class="lead fade-in d2">Je fais tourner du code sur du vrai matériel : microcontrôleurs, moteurs, liaisons sans fil, capteurs. Prochaine étape : rendre ces systèmes intelligents grâce à l'IA embarquée.</p>
+      <div class="actions fade-in d3">
+        <a href="#projects" class="btn btn-primary">Voir mes projets <span class="arr">→</span></a>
+        <a href="CV MOKEDDEM SKANDER (2).pdf" class="btn btn-ghost" target="_blank" rel="noopener">Télécharger le CV <span class="arr">↓</span></a>
+      </div>
+    </div>
+
+    <aside class="hud fade-in d4" aria-label="Fiche profil">
+      <div class="photo">
+        <img src="assets/img/profile.webp" alt="Portrait de Skander Mokeddem" width="400" height="400">
+        <div class="scan"></div>
+        <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
+      </div>
+      <dl>
+        <div><dt>École</dt><dd>IPSA Paris-Ivry</dd></div>
+        <div><dt>Niveau</dt><dd>Aero 3 · cycle ingé</dd></div>
+        <div><dt>Cible</dt><dd class="hl">IA embarquée</dd></div>
+        <div><dt>Zone</dt><dd>Île-de-France · mobile</dd></div>
+      </dl>
+    </aside>
+  </div>
+  <div class="scroll-cue" aria-hidden="true">SCROLL<i></i></div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Systèmes embarqués</span><span>IA embarquée</span><span>Robotique</span><span>MicroPython</span><span>C++</span><span>Aéronautique</span><span>Contrôle moteur</span><span>Edge AI</span><span>ESP32</span><span>MQTT</span><span>React</span>
+    <span>Systèmes embarqués</span><span>IA embarquée</span><span>Robotique</span><span>MicroPython</span><span>C++</span><span>Aéronautique</span><span>Contrôle moteur</span><span>Edge AI</span><span>ESP32</span><span>MQTT</span><span>React</span>
+  </div>
+</div>
+
+<main>
+
+<!-- ================= PROFIL ================= -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-num">01</div>
+      <div><span class="eyebrow">Profil</span><h2>Du logiciel qui a<br>des <em>conséquences physiques</em>.</h2></div>
+    </div>
+    <div class="about">
+      <div class="reveal">
+        <p class="big">Élève-ingénieur à l'IPSA, je construis un profil à la frontière entre <mark>systèmes embarqués</mark>, <mark>robotique</mark> et <mark>intelligence artificielle</mark>.</p>
+      </div>
+      <div class="body reveal" data-delay="1">
+        <p>Ce qui me motive, c'est de comprendre toute la chaîne : de l'interface utilisateur jusqu'au moteur qui tourne, en passant par la communication et le microcontrôleur.</p>
+        <p>Mon semestre international à l'ITS Surabaya (Indonésie) m'a ouvert à l'IoT et à l'apprentissage automatique. Je veux maintenant mettre de l'intelligence au plus près du matériel.</p>
+        <div class="stats">
+          <div class="stat"><b data-count="5">0</b><span>PROJETS TECHNIQUES</span></div>
+          <div class="stat"><b data-count="3">0</b><span>LANGUES PARLÉES</span></div>
+          <div class="stat"><b data-count="2">0</b><small>ans</small><span>D'ALTERNANCE RECHERCHÉS</span></div>
+          <div class="stat"><b data-count="2">0</b><span>PAYS D'ÉTUDES</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROJETS ================= -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-num">02</div>
+      <div><span class="eyebrow">Projets</span><h2>Des projets qui <em>bougent</em> vraiment.</h2></div>
+    </div>
+
+    <article class="feature reveal">
+      <div class="feature-top">
+        <div class="feature-txt">
+          <span class="tag">Projet phare · Embarqué / Robotique · 2025-26</span>
+          <h3>Rover piloté en Wi-Fi</h3>
+          <p>Un rover mobile équipé d'un Raspberry Pi Pico, commandé depuis un PC. Programmation MicroPython des moteurs, liaison sans fil, interface Tkinter et calcul de la trajectoire par odométrie.</p>
+          <div class="chips">
+            <span class="chip">Raspberry Pi Pico W</span><span class="chip">MicroPython</span><span class="chip">Wi-Fi</span><span class="chip">Tkinter</span><span class="chip">Odométrie</span>
+          </div>
+          <a href="projects/rover.html" class="btn btn-ghost">Lire l'étude de cas <span class="arr">→</span></a>
+        </div>
+        <div class="feature-media">
+          <video src="assets/img/rover-run-2.mp4" poster="assets/img/rover-test.webp" muted loop playsinline autoplay preload="none"></video>
+          <span class="label">ESSAI TERRAIN</span>
+        </div>
+      </div>
+
+      <div class="pipeline">
+        <svg viewBox="0 0 1000 4" preserveAspectRatio="none" aria-hidden="true">
+          <line class="flow" x1="20" y1="2" x2="980" y2="2"/>
+          <circle class="packet" r="4" cy="2"><animate attributeName="cx" from="20" to="980" dur="2.4s" repeatCount="indefinite"/></circle>
+        </svg>
+        <div class="node"><div class="ic">PC</div><h4>Commande</h4><p>Interface Tkinter, consignes et supervision.</p></div>
+        <div class="node"><div class="ic">WiFi</div><h4>Liaison</h4><p>Communication sans fil opérateur → rover.</p></div>
+        <div class="node"><div class="ic">PICO</div><h4>Embarqué</h4><p>Logique MicroPython, PWM et temporisation.</p></div>
+        <div class="node"><div class="ic">M×4</div><h4>Mouvement</h4><p>Moteurs, déplacement et odométrie.</p></div>
+      </div>
+
+      <div class="sim">
+        <canvas id="sim" aria-label="Simulateur d'odométrie du rover"></canvas>
+        <div class="sim-panel">
+          <h4>SIMULATEUR ODOMÉTRIE // PICO W</h4>
+          <div class="readout">
+            <div><span>X</span><b id="rx">0.00 m</b></div>
+            <div><span>Y</span><b id="ry">0.00 m</b></div>
+            <div><span>CAP θ</span><b id="rt">0°</b></div>
+            <div><span>DISTANCE</span><b id="rd">0.00 m</b></div>
+          </div>
+          <div class="pad" role="group" aria-label="Commandes du rover">
+            <button class="up" data-k="up" aria-label="Avancer">↑</button>
+            <button class="left" data-k="left" aria-label="Tourner à gauche">←</button>
+            <button class="down" data-k="down" aria-label="Reculer">↓</button>
+            <button class="right" data-k="right" aria-label="Tourner à droite">→</button>
+          </div>
+          <div class="sim-btns">
+            <button id="sq">Carré 1 m</button><button id="sl">Slalom</button><button id="rs">Reset</button>
+          </div>
+          <p class="sim-hint">Pilote le rover avec les flèches du clavier ou les boutons. La trace montre l'odométrie calculée.</p>
+        </div>
+      </div>
+    </article>
+
+    <div class="grid2">
+      <a class="card duo reveal" href="projects/spms.html">
+        <div class="duo-vis spms-vis" aria-hidden="true">
+          <svg viewBox="0 0 320 150">
+            <rect x="18" y="40" width="70" height="60" rx="10" class="v-box"/><text x="53" y="75" class="v-t">ESP32</text>
+            <rect x="125" y="40" width="70" height="60" rx="10" class="v-box"/><text x="160" y="75" class="v-t">MQTT</text>
+            <rect x="232" y="40" width="70" height="60" rx="10" class="v-box"/><text x="267" y="75" class="v-t">CLOUD</text>
+            <path d="M88 70H125M195 70H232" class="v-flow"/>
+            <circle r="4" class="v-dot"><animate attributeName="cx" values="88;125;195;232" keyTimes="0;.33;.66;1" dur="2s" repeatCount="indefinite"/><animate attributeName="cy" values="70;70;70;70" dur="2s" repeatCount="indefinite"/></circle>
+            <path d="M53 100V125H267V100" class="v-back"/><text x="160" y="140" class="v-s">commande pompe ← dashboard</text>
+            <text x="53" y="28" class="v-s">sol · DHT11</text><text x="267" y="28" class="v-s">Adafruit IO</text>
+          </svg>
+        </div>
+        <div class="yr"><span>2026 · ITS SURABAYA</span><span>IOT · EMBARQUÉ</span></div>
+        <h3>Smart Plant Monitoring System</h3>
+        <p>Système IoT d'arrosage automatique : ESP32, capteur d'humidité du sol, DHT11, pompe sur relais, MQTT vers un dashboard cloud. Firmware testé par 19 tests C++ et simulation interactive.</p>
+        <div class="chips"><span class="chip">ESP32</span><span class="chip">C++</span><span class="chip">MQTT</span><span class="chip">Wokwi</span><span class="chip">Python</span></div>
+        <span class="go">Voir le projet et la simulation →</span>
+      </a>
+      <a class="card duo reveal" data-delay="1" href="projects/mathconnect.html">
+        <div class="duo-vis mc-vis" aria-hidden="true">
+          <svg viewBox="0 0 320 150">
+            <g class="v-grid"><path d="M0 30H320M0 60H320M0 90H320M0 120H320M40 0V150M80 0V150M120 0V150M160 0V150M200 0V150M240 0V150M280 0V150"/></g>
+            <path d="M30 20 Q160 250 290 20" class="v-curve"/>
+            <rect x="196" y="78" width="104" height="54" rx="12" class="v-glass"/>
+            <text x="248" y="100" class="v-t sm">229 tests</text><text x="248" y="118" class="v-s">99 % couverture</text>
+          </svg>
+        </div>
+        <div class="yr"><span>2026 · ITS SURABAYA</span><span>FULL-STACK</span></div>
+        <h3>MathConnect</h3>
+        <p>Plateforme de soutien en maths : comptes JWT, cours vidéo et PDF, réservation de cours en direct sans double réservation, quiz, recommandations personnalisées et dashboard admin.</p>
+        <div class="chips"><span class="chip">React</span><span class="chip">NestJS</span><span class="chip">TypeScript</span><span class="chip">Jest</span></div>
+        <span class="go">Voir le projet →</span>
+      </a>
+    </div>
+
+    <div class="grid3">
+      <a class="card reveal" href="projects/cryptography.html">
+        <div class="yr"><span>2025-26</span><span>PYTHON</span></div>
+        <h3>Messagerie chiffrée</h3>
+        <p>Application Python de messagerie avec chiffrement, interface graphique et logique de communication entre clients.</p>
+        <span class="go">Voir le projet →</span>
+      </a>
+      <a class="card reveal" data-delay="1" href="projects/programming.html">
+        <div class="yr"><span>2024-26</span><span>ACADÉMIQUE</span></div>
+        <h3>Grand projet de programmation</h3>
+        <p>Projet de programmation de prépa IPSA : structuration d'un logiciel complet, base de mon orientation vers l'embarqué.</p>
+        <span class="go">Voir le projet →</span>
+      </a>
+      <div class="card wip reveal" data-delay="2">
+        <div class="yr"><span>2027</span><b>EN COURS</b></div>
+        <h3>Rover autonome · IA embarquée</h3>
+        <p>Ajouter une caméra et un modèle de vision qui tourne en local pour suivre une ligne et éviter les obstacles, sans PC.</p>
+        <div class="bar"><i style="--w:15%"></i></div>
+        <span class="go" style="color:var(--muted)">Suite bientôt</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMPÉTENCES ================= -->
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-num">03</div>
+      <div><span class="eyebrow">Compétences</span><h2>Ma <em>boîte à outils</em>.</h2></div>
+    </div>
+    <div class="skills">
+      <div class="skill-col reveal">
+        <h3>Embarqué</h3><p>Le cœur de mon profil.</p>
+        <div class="skill"><div class="row">Raspberry Pi Pico<span>PROJET</span></div><div class="meter"><i style="--w:80%"></i></div></div>
+        <div class="skill"><div class="row">MicroPython<span>PROJET</span></div><div class="meter"><i style="--w:78%"></i></div></div>
+        <div class="skill"><div class="row">ESP32 / Arduino<span>SPMS</span></div><div class="meter"><i style="--w:72%"></i></div></div>
+        <div class="skill"><div class="row">Capteurs / moteurs<span>ROBOTIQUE</span></div><div class="meter"><i style="--w:70%"></i></div></div>
+      </div>
+      <div class="skill-col reveal" data-delay="1">
+        <h3>Programmation</h3><p>Le code comme outil d'ingénieur.</p>
+        <div class="skill"><div class="row">Python<span>AVANCÉ</span></div><div class="meter"><i style="--w:82%"></i></div></div>
+        <div class="skill"><div class="row">C++<span>BASES SOLIDES</span></div><div class="meter"><i style="--w:60%"></i></div></div>
+        <div class="skill"><div class="row">MATLAB<span>INGÉNIERIE</span></div><div class="meter"><i style="--w:62%"></i></div></div>
+        <div class="skill"><div class="row">Git / GitHub<span>QUOTIDIEN</span></div><div class="meter"><i style="--w:70%"></i></div></div>
+      </div>
+      <div class="skill-col ai reveal" data-delay="2">
+        <h3>IA & données</h3><p>Ce que je développe maintenant.</p>
+        <div class="skill"><div class="row">Apprentissage auto.<span>ITS SURABAYA</span></div><div class="meter"><i style="--w:45%"></i></div></div>
+        <div class="skill"><div class="row">IoT · MQTT<span>SPMS</span></div><div class="meter"><i style="--w:66%"></i></div></div>
+        <div class="skill"><div class="row">Vision embarquée<span>EN COURS</span></div><div class="meter"><i style="--w:25%"></i></div></div>
+        <div class="skill"><div class="row">React · NestJS · TS<span>MATHCONNECT</span></div><div class="meter"><i style="--w:68%"></i></div></div>
+      </div>
+      <div class="skill-col reveal" data-delay="3">
+        <h3>Ingénierie</h3><p>Le contexte physique.</p>
+        <div class="skill"><div class="row">CATIA V5<span>IPSA</span></div><div class="meter"><i style="--w:60%"></i></div></div>
+        <div class="skill"><div class="row">Simulink<span>IPSA</span></div><div class="meter"><i style="--w:55%"></i></div></div>
+        <div class="skill"><div class="row">Électronique<span>PROJETS</span></div><div class="meter"><i style="--w:62%"></i></div></div>
+        <div class="skill"><div class="row">Systèmes aéro<span>FORMATION</span></div><div class="meter"><i style="--w:58%"></i></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PARCOURS ================= -->
+<section id="path">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-num">04</div>
+      <div><span class="eyebrow">Parcours</span><h2>Trajectoire <em>calculée</em>.</h2></div>
+    </div>
+    <div class="timeline" id="timeline">
+      <div class="fill" id="tlfill"></div>
+      <div class="tl-item reveal"><div class="tl-date">2024</div><h3>Bac général · maths & physique-chimie</h3><p>Lycée Sainte-Marie, Saint-Pierre-lès-Nemours.</p></div>
+      <div class="tl-item reveal"><div class="tl-date">2024 — 2026</div><h3>IPSA · Prépa intégrée</h3><p>Bases scientifiques, premiers projets de programmation et de cryptographie. Job étudiant aux Galeries Lafayette en parallèle : clientèle internationale en français, anglais et espagnol.</p></div>
+      <div class="tl-item reveal"><div class="tl-date">JUIN — JUIL. 2026</div><h3>Norauto · Stage</h3><p>Immersion dans l'univers automobile, au contact des systèmes physiques réels.</p></div>
+      <div class="tl-item reveal"><div class="tl-date">2026 — 2027</div><h3>IPSA · Cycle ingénieur (Aero 3) + semestre à l'ITS Surabaya</h3><p>Semestre international en Indonésie : électronique industrielle, robotique, systèmes embarqués et commande, IoT et apprentissage automatique. Deux projets de fin de semestre : le système IoT SPMS et la plateforme web MathConnect.</p></div>
+      <div class="tl-item next reveal"><div class="tl-date">SEPT. 2027 — 2029</div><h3>Alternance ingénieur · IA embarquée</h3><p>Deux ans en entreprise pour mes 4e et 5e années à l'IPSA. C'est la prochaine étape, et elle peut être chez vous.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RANDO ================= -->
+<section id="hike" class="hike">
+  <div class="wrap hike-intro">
+    <div class="sec-head reveal">
+      <div class="sec-num">05</div>
+      <div><span class="eyebrow">Hors ingénierie</span><h2>Là-haut, <em>on ne triche pas</em>.</h2></div>
+    </div>
+    <p class="reveal">La randonnée en montagne, c'est ma façon de recharger. Préparer un itinéraire, gérer l'effort, s'adapter à la météo : un objectif clair et aucun raccourci. Pas si loin de l'ingénierie.</p>
+  </div>
+  <div class="hike-track" id="hiketrack">
+    <figure class="hike-card"><img src="assets/img/hike-5.webp" alt="Lac de montagne bleu entouré de sommets rocheux" loading="lazy"><figcaption>LAC D'ALTITUDE</figcaption></figure>
+    <figure class="hike-card"><img src="assets/img/hike-2.webp" alt="Reflet des montagnes au coucher du soleil" loading="lazy"><figcaption>GOLDEN HOUR</figcaption></figure>
+    <figure class="hike-card"><img src="assets/img/hike-3.webp" alt="Lac sous un ciel nuageux" loading="lazy"><figcaption>MÉTÉO CHANGEANTE</figcaption></figure>
+    <figure class="hike-card"><img src="assets/img/hike-6.webp" alt="Torrent et crêtes rocheuses" loading="lazy"><figcaption>CRÊTES</figcaption></figure>
+    <figure class="hike-card"><img src="assets/img/hike-1.webp" alt="Plateau rocheux et petit lac" loading="lazy"><figcaption>PLATEAU</figcaption></figure>
+    <figure class="hike-card"><img src="assets/img/hike-4.webp" alt="Rives rocheuses d'un lac" loading="lazy"><figcaption>LE BOUT DU SENTIER</figcaption></figure>
+  </div>
+  <div class="alt reveal" aria-hidden="true">
+    <svg viewBox="0 0 1200 90" preserveAspectRatio="none">
+      <defs><linearGradient id="altg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffb547" stop-opacity=".25"/><stop offset="1" stop-color="#ffb547" stop-opacity="0"/></linearGradient></defs>
+      <path class="a" d="M0,85 L80,78 L160,70 L230,58 L300,62 L380,44 L450,30 L520,36 L600,18 L660,8 L720,16 L800,30 L870,26 L950,44 L1030,52 L1110,66 L1200,80 L1200,90 L0,90Z"/>
+      <path class="l" d="M0,85 L80,78 L160,70 L230,58 L300,62 L380,44 L450,30 L520,36 L600,18 L660,8 L720,16 L800,30 L870,26 L950,44 L1030,52 L1110,66 L1200,80"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ================= RECHERCHE ================= -->
+<section id="seek">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-num">06</div>
+      <div><span class="eyebrow">Ce que je recherche</span><h2>Mission : <em>septembre 2027</em>.</h2></div>
+    </div>
+    <div class="seek">
+      <div class="seek-main reveal">
+        <div class="k">ALTERNANCE · CONTRAT D'APPRENTISSAGE</div>
+        <h3>2 ans en IA embarquée ou systèmes embarqués</h3>
+        <p>Pour mes 4e et 5e années du cycle ingénieur IPSA, dans une équipe où le logiciel pilote du matériel réel.</p>
+        <ul>
+          <li>IA embarquée / edge AI, vision</li>
+          <li>Systèmes embarqués, logiciel temps réel</li>
+          <li>Robotique, drones, systèmes autonomes</li>
+          <li>Aéronautique, spatial, défense, automobile</li>
+        </ul>
+      </div>
+      <div class="seek-side">
+        <div class="seek-box reveal" data-delay="1"><div class="k">LOCALISATION</div><h4>Île-de-France en priorité</h4><p>Ouvert au reste de la France et à l'Europe selon le projet.</p></div>
+        <div class="seek-box reveal" data-delay="2"><div class="k">AVANT ÇA · ÉTÉ 2027</div><h4>Stage de 2 à 3 mois</h4><p>Systèmes embarqués, électronique ou robotique. Idéalement dans l'entreprise où je ferai mon alternance.</p></div>
+        <div class="seek-box reveal" data-delay="3"><div class="k">LANGUES</div><h4>Français · Anglais B2 · Espagnol B1-B2</h4><p>Cours de 4e et 5e année à l'IPSA dispensés en anglais.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="contact">
+  <div class="wrap reveal">
+    <span class="eyebrow">Contact</span>
+    <h2>On en parle ?<br><a href="mailto:mokeddem541@gmail.com" id="mail">Écrivez-moi.</a></h2>
+    <p>Une alternance, un stage ou un projet en systèmes embarqués ou en IA ? Je réponds sous 24 h.</p>
+    <div class="links">
+      <a class="btn btn-primary" href="mailto:mokeddem541@gmail.com">mokeddem541@gmail.com <span class="arr">→</span></a>
+      <button class="btn btn-ghost" id="copy" type="button">Copier l'e-mail</button>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/skander-mokeddem-42a8a41b8/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn btn-ghost" href="https://github.com/Skandouille" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn btn-ghost" href="CV MOKEDDEM SKANDER (2).pdf" target="_blank" rel="noopener">CV (PDF) ↓</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap"><span>© 2026 Skander Mokeddem</span><span>IPSA · SYSTÈMES EMBARQUÉS · IA EMBARQUÉE</span></div>
+</footer>
+<div class="copy-toast" id="toast">E-mail copié ✓</div>
+
+<script src="script.js"></script>
+</body>
+</html>

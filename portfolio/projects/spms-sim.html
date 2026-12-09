@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SPMS – Simulation</title>
+<script>if(window!==window.top||matchMedia("(prefers-color-scheme:dark)").matches)document.documentElement.dataset.theme="dark"</script>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f4f8f5;--card:#fff;--tx:#1f2937;--mut:#6b7280;--bd:#d1d5db;--g:#14532d;--ok:#2e9e6b;--bad:#b91c1c;--am:#d97706;--water:#2563eb;--soil:#8b5a2b;--soil2:#c9a27a}
+:root[data-theme="dark"]{--bg:#070b14;--card:#0c1322;--tx:#e8edf7;--mut:#93a0b8;--bd:#24304a;--g:#7ee0a8;--ok:#4ade80;--bad:#f87171;--am:#ffb547;--water:#60a5fa;--soil:#a8743a;--soil2:#6b4a2b}
+*{box-sizing:border-box}html,body{height:auto}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.4 system-ui,Segoe UI,Arial,sans-serif;padding:12px}
+h1{font-size:18px;margin:0 0 2px;color:var(--g)}small,.mut{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin-top:10px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px}
+.card h2{font-size:13px;margin:0 0 8px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+label{display:block;margin:6px 0 2px}input[type=range]{width:100%}
+button,select{font:inherit;padding:6px 10px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--tx);cursor:pointer}
+button.on{background:var(--g);color:var(--bg);border-color:var(--g)}button:disabled{opacity:.5}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.big{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+.big div{background:var(--bg);border-radius:8px;padding:6px}.big b{display:block;font-size:20px}
+.pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;margin:2px;background:var(--am);color:#111}
+pre{margin:0;font:12px/1.35 ui-monospace,Consolas,monospace;height:190px;overflow:auto;background:var(--bg);padding:6px;border-radius:6px;white-space:pre-wrap}
+canvas{width:100%;height:150px;display:block}svg{width:100%;height:auto;display:block}
+@keyframes flow{to{stroke-dashoffset:-20}}.flow{animation:flow .6s linear infinite}
+.wide{grid-column:1/-1}
+</style></head><body>
+<h1>Smart Plant Monitoring System – simulation</h1>
+<small>La logique de contrôle est un portage JavaScript du firmware (mêmes seuils : 30 % / 60 %, pompe 10 s max, pause 30 min, verrouillage 60 s). Ce n’est pas le code ESP32 lui-même.</small>
+
+<div class="grid">
+ <div class="card"><h2>Montage</h2>
+  <svg viewBox="0 0 420 250" role="img" aria-label="Schéma du montage">
+   <rect x="10" y="20" width="90" height="70" rx="6" fill="none" stroke="var(--bd)" stroke-width="2"/>
+   <rect id="res" x="14" y="50" width="82" height="36" fill="var(--water)" opacity=".6"/>
+   <text x="55" y="14" text-anchor="middle" font-size="11" fill="var(--mut)">Réservoir</text>
+   <text id="resTxt" x="55" y="73" text-anchor="middle" font-size="11" fill="var(--tx)">plein</text>
+   <circle id="pump" cx="140" cy="105" r="16" fill="var(--bd)" stroke="var(--tx)"/><text x="140" y="109" text-anchor="middle" font-size="10" fill="var(--tx)">POMPE</text>
+   <path id="tube" d="M55 90 L55 105 L124 105 M156 105 L250 105 L250 150" fill="none" stroke="var(--water)" stroke-width="4" stroke-dasharray="6 4" opacity=".25"/>
+   <path d="M215 150 L285 150 L275 235 L225 235 Z" fill="var(--soil2)" stroke="var(--tx)" stroke-width="2"/>
+   <clipPath id="pot"><path d="M217 151 L283 151 L273 233 L227 233 Z"/></clipPath>
+   <rect id="soilFill" x="210" y="190" width="80" height="60" fill="var(--soil)" clip-path="url(#pot)"/>
+   <path d="M250 150 C250 120 235 110 225 100 M250 150 C250 125 268 112 280 104" stroke="var(--ok)" stroke-width="4" fill="none" id="plant"/>
+   <rect x="318" y="20" width="96" height="62" rx="6" fill="var(--g)"/><text x="366" y="45" text-anchor="middle" font-size="12" fill="var(--bg)" font-weight="bold">ESP32</text>
+   <text id="wifi" x="366" y="68" text-anchor="middle" font-size="11" fill="var(--bg)">Wi-Fi + MQTT</text>
+   <rect x="318" y="100" width="96" height="34" rx="6" fill="var(--card)" stroke="var(--tx)"/><text x="366" y="115" text-anchor="middle" font-size="11" fill="var(--tx)">Relais GPIO26</text>
+   <circle id="relayLed" cx="366" cy="126" r="5" fill="var(--bd)"/>
+   <text x="250" y="246" text-anchor="middle" font-size="10" fill="var(--mut)">capteur capacitif GPIO34 + DHT GPIO4</text>
+  </svg></div>
+
+ <div class="card"><h2>Environnement et pannes</h2>
+  <label>Humidité réelle du sol : <b id="vSoil"></b> %</label><input id="soil" type="range" min="0" max="100" step="1">
+  <label>Température : <b id="vTemp"></b> °C</label><input id="temp" type="range" min="0" max="50" step="1">
+  <label>Humidité de l’air : <b id="vHum"></b> %</label><input id="hum" type="range" min="0" max="100" step="1">
+  <div class="row"><label><input type="checkbox" id="empty"> Réservoir vide</label>
+  <label><input type="checkbox" id="dhtF"> DHT muet</label>
+  <label><input type="checkbox" id="net" checked> Wi-Fi / MQTT actif</label></div>
+  <label>Capteur de sol <select id="sf"><option value="none">normal</option><option value="open">débranché (4095)</option><option value="short">court-circuit (0)</option></select></label>
+ </div>
+
+ <div class="card"><h2>Commandes (dashboard)</h2>
+  <div class="row"><button id="mAuto">Mode AUTO</button><button id="mMan">Mode MANUEL</button></div>
+  <div class="row"><button id="pOn">Pompe ON</button><button id="pOff">Pompe OFF</button></div>
+  <div class="row"><label>Vitesse <select id="spd"><option value="1">×1 (temps réel)</option><option value="10" selected>×10</option><option value="60">×60</option><option value="300">×300</option></select></label>
+  <button id="pause">Pause</button><button id="reset">Réinitialiser</button></div>
+  <div class="mut" id="clock"></div><div id="alerts" style="margin-top:6px"></div>
+ </div>
+
+ <div class="card"><h2>Mesures (ce que voit l’ESP32)</h2>
+  <div class="big"><div><b id="mSoil">–</b>sol %</div><div><b id="mT">–</b>°C</div><div><b id="mH">–</b>% air</div><div><b id="mP">OFF</b>pompe</div></div>
+  <div class="mut" style="margin-top:6px" id="status"></div></div>
+
+ <div class="card wide"><h2>Historique (échantillon toutes les 10 s simulées)</h2><canvas id="cv" width="900" height="150"></canvas>
+  <small class="mut">bleu = sol réel · vert = sol mesuré (moyenne 5 points) · orange = pompe · lignes pointillées = seuils 30 % et 60 %</small></div>
+
+ <div class="card"><h2>Moniteur série</h2><pre id="log"></pre></div>
+ <div class="card"><h2>Messages MQTT (envoyés vers Adafruit IO)</h2><pre id="mq"></pre></div>
+</div>
+
+<script>
+"use strict";
+const cfg={low:30,high:60,maxPump:10000,cool:1800000,boot:60000,manOff:60000,tHigh:35,hLow:30,dryA:20,dryC:30,rep:600000,dryDelay:120000};
+const cal={dry:3200,wet:1400,margin:300};
+const AL={dry:"Réservoir vide ou pompe HS ? Sol toujours sec après arrosage",temp:"Alerte température élevée",hum:"Alerte humidité de l’air faible",soilf:"Panne capteur de sol",dhtf:"Panne capteur DHT"};
+const $=id=>document.getElementById(id);let S,paused=false,acc=0;
+function init(){S={t:0,soil:45,temp:27,hum:60,surf:0,empty:false,sfault:"none",dhtFault:false,net:true,pump:false,mode:"AUTO",ever:false,lastStop:0,start:0,reason:"aucun",
+ buf:[],pct:0,haveSoil:false,sd:{f:0,o:0,x:false},dd:{f:0,o:0,x:false},tc:NaN,hc:NaN,haveDht:false,act:{},sent:{},last:{},pend:false,stopT:0,hist:[],log:[],mq:[],rng:7};
+ $("soil").value=45;$("temp").value=27;$("hum").value=60;$("empty").checked=false;$("dhtF").checked=false;$("net").checked=true;$("sf").value="none";
+ L("Démarrage : pompe OFF, mode AUTO, verrouillage 60 s");}
+function rnd(){S.rng=(S.rng*16807)%2147483647;return S.rng/2147483647}
+function gauss(){return Math.sqrt(-2*Math.log(rnd()+1e-9))*Math.cos(6.2832*rnd())}
+function L(m){S.log.push("["+(S.t/1000).toFixed(0).padStart(5)+" s] "+m);if(S.log.length>200)S.log.shift()}
+function MQ(f,p){if(S.net){S.mq.push((S.t/1000).toFixed(0).padStart(5)+" s  "+f+" = "+p);if(S.mq.length>200)S.mq.shift()}}
+const deb=(d,ok)=>{if(ok){d.o++;d.f=0;if(d.x&&d.o>=2)d.x=false}else{d.f++;d.o=0;if(d.f>=3)d.x=true}return d.x};
+const plaus=r=>r>=Math.max(Math.min(cal.dry,cal.wet)-cal.margin,50)&&r<=Math.min(Math.max(cal.dry,cal.wet)+cal.margin,4050);
+const toPct=r=>Math.max(0,Math.min(100,100*(r-cal.dry)/(cal.wet-cal.dry)));
+function pumpStart(){S.pump=true;S.start=S.t;L("POMPE ON");MQ("pumpstate","ON")}
+function pumpStop(why){if(!S.pump)return;S.pump=false;S.lastStop=S.t;S.ever=true;S.reason=why;S.pend=true;S.stopT=S.t;L("POMPE OFF ("+why+")");MQ("pumpstate","OFF")}
+function safety(){if(S.pump&&S.t-S.start>=cfg.maxPump)pumpStop("durée max 10 s")}
+function update(valid,ready){safety();
+ if(S.pump){if(S.mode==="AUTO"&&!valid){pumpStop("panne capteur");return}if(S.mode==="AUTO"&&S.pct>=cfg.high)pumpStop("seuil atteint");return}
+ if(S.mode!=="AUTO"||!valid||!ready||S.t<cfg.boot||!(S.pct<cfg.low))return;
+ if(S.ever&&S.t-S.lastStop<cfg.cool)return;pumpStart()}
+function cmd(c){let r;
+ if(c==="AUTO"||c==="MANUAL"){if(S.mode===c)r="sans effet";else{S.mode=c;if(S.pump)pumpStop("changement de mode");r="ok"}}
+ else if(c==="OFF"){if(!S.pump)r="sans effet";else{pumpStop("arrêt manuel");r="ok"}}
+ else if(S.mode!=="MANUAL")r="REFUSÉ (pas en mode MANUEL)";else if(S.pump)r="sans effet";
+ else if(S.t<cfg.boot)r="REFUSÉ (verrouillage au démarrage)";else if(S.ever&&S.t-S.lastStop<cfg.manOff)r="REFUSÉ (pause minimale 60 s)";else{pumpStart();r="ok"}
+ L("commande "+c+" → "+r)}
+function setAct(k,on){if(on&&!S.act[k])S.sent[k]=false;S.act[k]=on}
+function evalAlerts(){setAct("soilf",S.sd.x);setAct("dhtf",S.dd.x);
+ if(S.haveDht&&!S.dd.x){if(S.tc>cfg.tHigh)setAct("temp",true);else if(S.tc<cfg.tHigh-1)setAct("temp",false);
+  if(S.hc<cfg.hLow)setAct("hum",true);else if(S.hc>cfg.hLow+2)setAct("hum",false)}
+ if(S.pend&&S.t-S.stopT>=cfg.dryDelay){if(!S.sd.x&&S.pct<cfg.dryA)setAct("dry",true);S.pend=false}
+ if(S.act.dry&&!S.sd.x&&S.pct>=cfg.dryC)setAct("dry",false)}
+function sample(){let raw=S.sfault==="open"?4095:S.sfault==="short"?0:Math.round(cal.dry+(cal.wet-cal.dry)*S.soil/100+gauss()*6);
+ const ok=plaus(raw);S.sd.x=deb(S.sd,ok);if(ok){S.buf.push(toPct(raw));if(S.buf.length>5)S.buf.shift();S.haveSoil=true}
+ if(S.haveSoil)S.pct=S.buf.reduce((a,b)=>a+b,0)/S.buf.length;
+ const dok=!S.dhtFault;S.dd.x=deb(S.dd,dok);if(dok){S.tc=Math.round(S.temp);S.hc=Math.round(S.hum);S.haveDht=true}
+ L("raw="+raw+" sol="+S.pct.toFixed(0)+"%"+(S.sd.x?" PANNE":"")+" T="+S.tc+" H="+S.hc+(S.dd.x?" PANNE":"")+" | "+S.mode+" pompe "+(S.pump?"ON":"OFF"));
+ update(S.haveSoil&&!S.sd.x,S.buf.length>=5);evalAlerts();
+ S.hist.push({t:S.t,a:S.soil,m:S.pct,p:S.pump?1:0});if(S.hist.length>240)S.hist.shift()}
+function telemetry(){if(S.haveSoil&&!S.sd.x)MQ("soil",S.pct.toFixed(0));if(S.haveDht&&!S.dd.x){MQ("temperature",S.tc.toFixed(1));MQ("humidity",S.hc)}MQ("status","online")}
+function setNet(on){if(on===S.net)return;if(!on){L("RÉSEAU COUPÉ : le contrôle local continue");S.net=false;return}
+ S.net=true;S.sent={};MQ("pump","OFF");MQ("mode",S.mode);telemetry();L("RÉSEAU RÉTABLI : statut, télémétrie et alertes actives republiés")}
+function tick(){S.t+=1000;
+ const evap=3*(1+Math.max(0,S.temp-25)*.05)/3600;S.soil-=evap;
+ if(S.pump&&!S.empty)S.surf+=2;const ab=S.surf*(1-Math.exp(-1/15));S.surf-=ab;S.soil=Math.max(0,Math.min(100,S.soil+ab));
+ safety();if(S.t%10000===0)sample();
+ if(S.net){for(const k in S.act){if(S.act[k]&&(!S.sent[k]||S.t-(S.last[k]||0)>=cfg.rep)){S.sent[k]=true;S.last[k]=S.t;MQ("alerts",AL[k]);L("ALERTE : "+AL[k]);break}}
+  if(S.t%30000===0)telemetry()}
+ $("soil").value=Math.round(S.soil)}
+function draw(){const c=$("cv"),x=c.getContext("2d"),w=c.width,h=c.height,cs=getComputedStyle(document.documentElement);x.clearRect(0,0,w,h);
+ const Y=v=>h-8-(v/100)*(h-16);x.setLineDash([4,4]);x.strokeStyle=cs.getPropertyValue("--mut");[30,60].forEach(v=>{x.beginPath();x.moveTo(0,Y(v));x.lineTo(w,Y(v));x.stroke()});x.setLineDash([]);
+ const n=S.hist.length;if(n<2)return;const X=i=>i/239*w;
+ const line=(k,col,f)=>{x.beginPath();S.hist.forEach((p,i)=>{const yy=f?f(p[k]):Y(p[k]);i?x.lineTo(X(i),yy):x.moveTo(X(i),yy)});x.strokeStyle=col;x.lineWidth=2;x.stroke()};
+ line("a",cs.getPropertyValue("--water"));line("m",cs.getPropertyValue("--ok"));line("p",cs.getPropertyValue("--am"),v=>Y(v*12))}
+function render(){const cs=v=>v;$("vSoil").textContent=Math.round(S.soil);$("vTemp").textContent=S.temp;$("vHum").textContent=S.hum;
+ $("mSoil").textContent=S.haveSoil?S.pct.toFixed(0)+(S.sd.x?" !":""):"–";$("mT").textContent=S.haveDht?S.tc:"–";$("mH").textContent=S.haveDht?S.hc:"–";$("mP").textContent=S.pump?"ON":"OFF";
+ $("mP").style.color=S.pump?"var(--ok)":"var(--mut)";
+ $("clock").textContent="Temps simulé : "+Math.floor(S.t/60000)+" min "+Math.floor(S.t/1000%60)+" s";
+ $("status").textContent="Mode "+S.mode+" · dernier arrêt : "+S.reason+" · verrouillage "+(S.t<cfg.boot?"actif":"terminé")+" · "+(S.net?"réseau OK":"HORS LIGNE (irrigation locale active)");
+ $("alerts").innerHTML=Object.keys(S.act).filter(k=>S.act[k]).map(k=>'<span class="pill">'+AL[k]+'</span>').join("");
+ $("mAuto").className=S.mode==="AUTO"?"on":"";$("mMan").className=S.mode==="MANUAL"?"on":"";
+ const sh=Math.max(0,Math.min(100,S.soil))*.82;$("soilFill").setAttribute("y",233-sh);
+ $("pump").setAttribute("fill",S.pump?"var(--ok)":"var(--bd)");$("relayLed").setAttribute("fill",S.pump?"var(--ok)":"var(--bd)");
+ $("tube").setAttribute("opacity",S.pump?".95":".25");$("tube").setAttribute("class",S.pump?"flow":"");
+ $("res").setAttribute("opacity",S.empty?"0":".6");$("resTxt").textContent=S.empty?"VIDE":"plein";
+ $("wifi").textContent=S.net?"Wi-Fi + MQTT : OK":"Wi-Fi : COUPÉ";$("plant").setAttribute("stroke",S.soil<20?"var(--bad)":"var(--ok)");
+ const lg=$("log"),b=lg.scrollTop+lg.clientHeight>=lg.scrollHeight-8;lg.textContent=S.log.slice(-60).join("\n");if(b)lg.scrollTop=lg.scrollHeight;
+ const mq=$("mq"),b2=mq.scrollTop+mq.clientHeight>=mq.scrollHeight-8;mq.textContent=S.mq.slice(-60).join("\n")||"(aucun message)";if(b2)mq.scrollTop=mq.scrollHeight;draw()}
+$("soil").oninput=e=>{S.soil=+e.target.value};$("temp").oninput=e=>{S.temp=+e.target.value};$("hum").oninput=e=>{S.hum=+e.target.value};
+$("empty").onchange=e=>{S.empty=e.target.checked};$("dhtF").onchange=e=>{S.dhtFault=e.target.checked};$("sf").onchange=e=>{S.sfault=e.target.value};
+$("net").onchange=e=>setNet(e.target.checked);
+$("mAuto").onclick=()=>cmd("AUTO");$("mMan").onclick=()=>cmd("MANUAL");$("pOn").onclick=()=>cmd("ON");$("pOff").onclick=()=>cmd("OFF");
+$("pause").onclick=e=>{paused=!paused;e.target.textContent=paused?"Reprendre":"Pause"};$("reset").onclick=()=>init();
+init();let last=performance.now();
+setInterval(()=>{const now=performance.now(),dt=(now-last)/1000;last=now;if(!paused){acc+=dt*(+$("spd").value);let n=0;while(acc>=1&&n<400){tick();acc-=1;n++}if(acc>1)acc=0}render()},100);
+</script></body></html>

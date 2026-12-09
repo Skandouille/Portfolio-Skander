@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rover — Skander Mokeddem</title>
+<meta name="description" content="Étude de cas : commande embarquée sans fil d'un rover avec Raspberry Pi Pico, MicroPython et Wi-Fi.">
+<meta name="theme-color" content="#070b14">
+<link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../global.css">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="halo" id="halo"></div>
+<nav class="nav" id="nav" aria-label="Navigation">
+  <a href="../index.html" class="brand"><span class="dot"></span>Skander Mokeddem</a>
+  <ul id="menu">
+    <li><a href="../index.html#projects">Projets</a></li>
+    <li><a href="../index.html#skills">Compétences</a></li>
+    <li><a href="../index.html#contact">Contact</a></li>
+  </ul>
+  <a href="../index.html#seek" class="cta-mini">Alternance 2027 →</a>
+  <button class="burger" id="burger" aria-label="Ouvrir le menu"><span></span><span></span></button>
+</nav>
+<main>
+
+<header class="p-hero"><div class="wrap">
+  <a class="back fade-in" href="../index.html#projects">← Retour aux projets</a><br>
+  <span class="eyebrow fade-in d1">Étude de cas · Embarqué / Robotique · 2025-26</span>
+  <h1 class="fade-in d2">Rover<br>piloté en Wi-Fi</h1>
+  <p class="lead fade-in d3">Un rover mobile commandé depuis un PC : Raspberry Pi Pico, MicroPython, liaison sans fil, contrôle des moteurs et calcul de trajectoire.</p>
+</div></header>
+<div class="wrap p-grid">
+  <div>
+  <div class="p-media reveal">
+    <video src="../assets/img/rover-run-1.mp4" poster="../assets/img/rover-test.webp" muted loop playsinline autoplay preload="metadata"></video>
+    <video src="../assets/img/rover-run-2.mp4" poster="../assets/img/rover-test.webp" muted loop playsinline autoplay preload="metadata"></video>
+  </div>
+  <div class="p-block reveal"><h2>LE DÉFI</h2>
+    <p>Faire obéir un rover réel à des commandes envoyées depuis un ordinateur, sans fil, et savoir à tout moment où il se trouve.</p>
+    <p>Sur le papier, c'est du code. En vrai, il faut composer avec la latence du réseau, des moteurs qui ne tournent jamais exactement à la même vitesse et une dérive qui s'accumule.</p>
+  </div>
+  <div class="p-block reveal"><h2>CE QUE J'AI FAIT</h2>
+    <ul>
+      <li>Programmation du Raspberry Pi Pico en MicroPython</li>
+      <li>Pilotage des quatre moteurs : déplacement et rotation</li>
+      <li>Liaison Wi-Fi entre le rover et le PC</li>
+      <li>Interface de commande sur PC en Python / Tkinter</li>
+      <li>Calcul et affichage de la trajectoire par odométrie</li>
+      <li>Étalonnage et essais physiques pour réduire la dérive</li>
+    </ul>
+  </div>
+  <div class="p-block reveal" style="padding:0;overflow:hidden"><img src="../assets/img/rover-top.webp" alt="Le rover et son électronique vus de dessus" loading="lazy"></div>
+  <div class="p-block reveal"><h2>CE QUE J'AI APPRIS</h2>
+    <p>Un système embarqué ne se juge pas seulement à son code source. Les délais de communication, le comportement des moteurs et l'étalonnage pèsent autant sur le résultat final.</p>
+    <p>Ce projet a confirmé mon envie de travailler là où le logiciel a une conséquence physique directe.</p>
+  </div>
+  <div class="p-block reveal" style="border-style:dashed;border-color:rgba(255,181,71,.4)"><h2>LA SUITE · IA EMBARQUÉE</h2>
+    <p>Prochaine version : une caméra et un modèle de vision qui tournent directement sur le rover, pour suivre une ligne et éviter les obstacles sans PC.</p>
+  </div>
+</div>
+  <aside><div class="sticky">
+  <div class="p-block"><h2>FICHE TECHNIQUE</h2>
+    <div class="specs">
+      <div><span>MICROCONTRÔLEUR</span>Raspberry Pi Pico W</div>
+      <div><span>LANGAGE</span>MicroPython</div>
+      <div><span>COMMUNICATION</span>Wi-Fi</div>
+      <div><span>INTERFACE PC</span>Python / Tkinter</div>
+      <div><span>BIBLIOTHÈQUE</span>IPSA_Rover_Lib</div>
+      <div><span>CADRE</span>Projet IPSA</div>
+    </div>
+  </div>
+  <a class="btn btn-primary" style="width:100%;justify-content:center" href="https://github.com/ProdigeGamer/Projet-Rover" target="_blank" rel="noopener">Voir le code sur GitHub ↗</a>
+</div></aside>
+</div>
+</main>
+<footer><div class="wrap"><span>© 2026 Skander Mokeddem</span><a href="../index.html#contact">ME CONTACTER →</a></div></footer>
+<script src="../script.js"></script>
+</body>
+</html>
